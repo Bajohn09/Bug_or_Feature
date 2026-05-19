@@ -62,10 +62,10 @@ async function callAI(messages, max_tokens = 300) {
 
 // ─── COMENTARIOS DE FALLBACK ──────────────────────────────────────────────────
 const FALLBACK_COMMENTS = [
-  "Parce, ¿en serio? Hasta mi abuela en Manizales lo sabía.",
-  "Ome, eso es tan obvio como que el tinto del trabajo sabe a pantano.",
-  "No sea mello, ¡eso lo sabe hasta el practicante de sistemas!",
-  "Qué oso tan verraco. Pero bueno, pa' eso existe el café.",
+  "Bien, parce. Eso lo sabe hasta el señor de la tienda que nunca ha abierto un computador, pero bueno, bienvenido al club.",
+  "Acertó. Anote eso en su hoja de vida porque de aquí en adelante solo va cuesta abajo..",
+  "¡Bien! Casi tan impresionante como cuando el pasante encontró el error que llevaba 3 años en el código. Casi.",
+  "Eso estuvo bueno, ¿eh? Lástima que el 80% de su trabajo lo hace el VLOOKUP de su compañero.",
   "Uy, parce... eso sí quedó feo. Como un merge conflict en viernes.",
 ];
 
@@ -423,16 +423,16 @@ export default function App() {
       const text = await callAI([
         {
           role: "user",
-          content: `Eres un sistema de IA sarcástico, irreverente y muy colombiano en el juego "¿Bug o Feature?".
+          content: `Eres un sistema de IA sarcástico, irreverente en el juego "¿Bug o Feature?".
 El jugador es un(a) ${role}.
 Escenario: "${scenario}"
 Respuesta correcta: ${correctAnswer === "bug" ? "BUG 🐛" : "FEATURE ✨"}
 El jugador respondió: ${userChoice === "bug" ? "BUG 🐛" : "FEATURE ✨"} y ${right ? "ACERTÓ ✓" : "SE EQUIVOCÓ ✗"}.
 
-Escribe UN comentario sarcástico de máximo 2 oraciones en español colombiano informal.
+Escribe UN comentario sarcástico de máximo 2 oraciones en español informal.
 ${right
   ? "Felicítalo con condescendencia, como si fuera lo más obvio del mundo."
-  : "Burlarté con humor colombiano usando expresiones como 'parce', 'ome', 'qué oso', 'no sea mello', 'juemadre', etc."
+  : "Burlarté con humor sarcastico que el jugador se ria de las respuestas"
 }
 Referencia el escenario específico. Sé gracioso, no cruel. Máximo 55 palabras.`,
         },
@@ -461,7 +461,7 @@ Referencia el escenario específico. Sé gracioso, no cruel. Máximo 55 palabras
             role: "user",
             content: `Eres un generador de escenarios para el juego "¿Bug o Feature?" ambientado en Colombia.
 El jugador es un(a) "${name}".
-Genera exactamente 6 situaciones absurdas y graciosas sobre datos, software o tecnología que le pasarían a alguien con ese rol en una empresa colombiana.
+Genera exactamente 6 situaciones absurdas y graciosas sobre datos, software o tecnología que le pasarían a alguien con ese rol en una empresa.
 Usa referencias culturales colombianas (ciudades, expresiones, personajes) cuando sea natural.
 Responde SOLO con JSON válido sin ningún texto extra ni backticks:
 {"items":[{"text":"escenario","correct":"bug"},{"text":"escenario","correct":"feature"}]}
