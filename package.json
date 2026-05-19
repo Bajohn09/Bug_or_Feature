@@ -1,0 +1,21 @@
+{
+  "name": "bug-o-feature",
+  "version": "1.0.0",
+  "description": "¿Bug o Feature? - El juego de datos más sarcástico de Colombia 🇨🇴",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.1",
+    "vercel": "^37.4.2"
+  }
+}
